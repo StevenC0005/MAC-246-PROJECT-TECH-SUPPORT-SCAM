@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security Warning Simulation</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #e8edf3;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .warning {
+      background: white;
+      max-width: 550px;
+      margin: auto;
+      padding: 35px;
+      border: 2px solid #cc3333;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px #999;
+    }
+
+    h1 {
+      color: #cc3333;
+    }
+
+    .notice {
+      background: #fff3cd;
+      padding: 12px;
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+
+    button {
+      background: #cc3333;
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="warning">
+    <div class="notice">
+      EDUCATIONAL SIMULATION - NOT A REAL ALERT
+    </div>
+
+    <h1>⚠ Security Warning!</h1>
+
+    <h2>Your Computer May Be At Risk</h2>
+
+    <p>
+      Suspicious activity has supposedly been
+      detected on your device.
+    </p>
+
+    <p>
+      Fake support scams use urgent warnings
+      to pressure users into taking action.
+    </p>
+
+    <button onclick="showWarning()">
+      Examine This Warning
+    </button>
+
+    <p id="result"></p>
+  </div>
+
+  <script>
+    function showWarning() {
+      document.getElementById("result").innerText =
+        "Red flags: fear, urgency, and an " +
+        "unverified security claim.";
+    }
+  </script>
+</body>
+</html>
