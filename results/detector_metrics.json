@@ -1,0 +1,26 @@
+{
+  "total_samples": 24,
+  "true_positives": 10,
+  "true_negatives": 12,
+  "false_positives": 0,
+  "false_negatives": 2,
+  "accuracy": 0.9166666666666666,
+  "precision": 1.0,
+  "recall": 0.8333333333333334,
+  "false_positive_rate": 0.0,
+  "f1_score": 0.9090909090909091,
+  "misclassified_examples": [
+    {
+      "message": "Your device has a problem. Contact this support service.",
+      "actual": 1,
+      "predicted": 0,
+      "score": 0
+    },
+    {
+      "message": "Your computer requires immediate technical attention.",
+      "actual": 1,
+      "predicted": 0,
+      "score": 0
+    }
+  ]
+}
