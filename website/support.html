@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tech Support Scam Simulation</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #edf1f5;
+      margin: 0;
+      text-align: center;
+    }
+
+    header {
+      background: #183153;
+      color: white;
+      padding: 25px;
+    }
+
+    .container {
+      background: white;
+      max-width: 650px;
+      margin: 40px auto;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px #ccc;
+    }
+
+    .alert {
+      background: #ffe5e5;
+      border: 1px solid #cc3333;
+      padding: 20px;
+      border-radius: 8px;
+    }
+
+    h2 {
+      color: #cc3333;
+    }
+
+    button {
+      background: #183153;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      margin: 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .notice {
+      background: #fff3cd;
+      padding: 12px;
+      font-weight: bold;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+  <div class="container">
+
+    <div class="notice">
+      EDUCATIONAL SIMULATION - NOT REAL SUPPORT
+    </div>
+
+    <h2>⚠ Simulated Security Alert</h2>
+
+    <div class="alert">
+      <p>
+        Your computer may be experiencing
+        a critical security problem.
+      </p>
+
+      <p>
+        A fraudulent support service might
+        claim immediate action is required.
+      </p>
+    </div>
+
+    <h3>Suspicious Support Requests</h3>
+
+    <p>
+      Scammers may ask victims to:
+    </p>
+
+    <ul style="text-align:left;">
+      <li>Install remote-access software</li>
+      <li>Provide personal information</li>
+      <li>Pay for unnecessary repairs</li>
+      <li>Ignore legitimate security warnings</li>
+    </ul>
+
+    <button onclick="analyzeScam()">
+      Analyze Scam
+    </button>
+
+    <button onclick="location.href='index.html'">
+      Return to Warning
+    </button>
+
+    <p id="result"></p>
+
+  </div>
+
+  <script>
+    function analyzeScam() {
+      document.getElementById("result").innerText =
+        "Detection: Suspicious support behavior. " +
+        "Red flags include urgency, impersonation, " +
+        "remote-access requests, and payment demands.";
+    }
+  </script>
+
+</body>
+</html>
