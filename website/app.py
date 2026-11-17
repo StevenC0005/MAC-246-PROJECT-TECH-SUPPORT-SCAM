@@ -1,4 +1,4 @@
-from flask import Flask, send_from_directory
+from flask import Flask, send_from_directory, request
 from detector.scam_detector import analyze_message
 
 app = Flask(__name__, static_folder=None)
@@ -22,15 +22,21 @@ def health():
 
 @app.post("/analyze")
 def analyze():
-    message = (
-        "Critical virus detected. Official support "
-        "requires remote access immediately."
-    )
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict):
+        return {"error": "JSON data is required"}, 400
+
+    message = data.get("message")
+
+    if not isinstance(message, str) or not message.strip():
+        return {"error": "A message is required"}, 400
+
+    if len(message) > 2000:
+        return {"error": "Message is too long"}, 400
 
     result = analyze_message(message)
-
     return result
-
 
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=5000, debug=False)

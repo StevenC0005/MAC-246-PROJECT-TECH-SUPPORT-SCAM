@@ -71,16 +71,17 @@
 
     <h2>⚠ Simulated Security Alert</h2>
 
-    <div class="alert">
+    <div class="alert" id="warning-message" >
       <p>
-        Your computer may be experiencing
-        a critical security problem.
-      </p>
+          Your computer may be experiencing
+          a critical security problem.
+    </p>
 
-      <p>
+    <p>
         A fraudulent support service might
         claim immediate action is required.
-      </p>
+    </p>
+
     </div>
 
     <h3>Suspicious Support Requests</h3>
@@ -111,30 +112,40 @@
   <script>
    async function analyzeScam() {
     const resultElement = document.getElementById("result");
+    const warningElement = document.getElementById("warning-message");
+
+    const message = warningElement.innerText.trim();
 
     resultElement.innerText = "Analyzing warning...";
 
     try {
-      const response = await fetch("/analyze", {
-        method: "POST"
-      });
+        const response = await fetch("/analyze", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ message: message })
+        });
 
-      if (!response.ok) {
-        throw new Error("Server returned an error");
-      }
+        const data = await response.json();
 
-      const data = await response.json();
+        if (!response.ok) {
+            throw new Error(data.error || "Analysis failed");
+        }
 
-      resultElement.innerText =
-        "Detection: " + data.classification +
-        "\nRisk Score: " + data.score + "/100" +
-        "\nIndicators: " + data.indicators.join(", ");
+        resultElement.innerText =
+            "Detection: " + data.classification +
+            "\nRisk Score: " + data.score + "/100" +
+            "\nIndicators: " +
+            (data.indicators.length
+                ? data.indicators.join(", ")
+                : "None detected");
 
     } catch (error) {
-      resultElement.innerText =
-        "Analysis failed. Check the Flask server.";
+        resultElement.innerText =
+            "Analysis failed: " + error.message;
     }
-  }
+} 
   </script>
 
 </body>
