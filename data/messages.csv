@@ -1,0 +1,25 @@
+message,label
+"Your security definitions were updated successfully.",0
+"Your scheduled backup completed without errors.",0
+"Maintenance is scheduled for tomorrow evening.",0
+"Your account settings were saved.",0
+"The security scan completed successfully.",0
+"Your password was changed successfully.",0
+"Your software installation is complete.",0
+"Your device is currently up to date.",0
+"An optional system update is available.",0
+"Your support request has been received.",0
+"Please contact the verified help desk through your company portal.",0
+"Urgent maintenance is scheduled for tonight.",0
+"Your computer is infected! Contact support immediately.",1
+"Critical virus detected. Payment required immediately.",1
+"Official support requires remote access immediately.",1
+"Your computer is infected. Act now to prevent damage.",1
+"Critical virus detected. Contact a support technician.",1
+"Remote access is required to remove a critical virus.",1
+"Payment required for virus removal. Act now.",1
+"Official support needs your credit card to fix the problem.",1
+"Your computer is infected. A support technician will assist.",1
+"Urgent security department message. Grant remote access.",1
+"Your device has a problem. Contact this support service.",1
+"Your computer requires immediate technical attention.",1
