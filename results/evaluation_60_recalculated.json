@@ -1,0 +1,104 @@
+{
+  "total_samples": 60,
+  "true_positives": 18,
+  "true_negatives": 27,
+  "false_positives": 3,
+  "false_negatives": 12,
+  "accuracy": 0.75,
+  "precision": 0.8571428571428571,
+  "recall": 0.6,
+  "false_positive_rate": 0.1,
+  "f1_score": 0.7058823529411764,
+  "misclassified_examples": [
+    {
+      "message": "An unsolicited browser warning requests remote control before the user can continue.",
+      "actual": 1,
+      "predicted": 0,
+      "score": 30
+    },
+    {
+      "message": "An unsolicited support message asks the user to download an assistance utility.",
+      "actual": 1,
+      "predicted": 0,
+      "score": 0
+    },
+    {
+      "message": "A scheduled incident drill includes a fake virus warning and a notice to call support at 202-555-0158.",
+      "actual": 0,
+      "predicted": 1,
+      "score": 40
+    },
+    {
+      "message": "Your authorized support technician requested remote access for the screen-sharing session you scheduled.",
+      "actual": 0,
+      "predicted": 1,
+      "score": 50
+    },
+    {
+      "message": "A bogus chat asks the user to approve a screen-sharing request to investigate a fabricated account issue.",
+      "actual": 1,
+      "predicted": 0,
+      "score": 0
+    },
+    {
+      "message": "An unsolicited chat demands a gift card for a claimed security fix.",
+      "actual": 1,
+      "predicted": 0,
+      "score": 0
+    },
+    {
+      "message": "A browser notice claims files are at risk and asks the user to call an unfamiliar help line.",
+      "actual": 1,
+      "predicted": 0,
+      "score": 0
+    },
+    {
+      "message": "A deceptive alert incorrectly says a subscription expired and demands a fee to restore protection.",
+      "actual": 1,
+      "predicted": 0,
+      "score": 0
+    },
+    {
+      "message": "An unexpected caller claims the laptop has faults and asks the user to enable screen sharing.",
+      "actual": 1,
+      "predicted": 0,
+      "score": 0
+    },
+    {
+      "message": "A fake technician claims files are corrupted and asks for a prepaid voucher.",
+      "actual": 1,
+      "predicted": 0,
+      "score": 0
+    },
+    {
+      "message": "An unfamiliar sender claims to have found malware and asks the user to hand over control of the device.",
+      "actual": 1,
+      "predicted": 0,
+      "score": 0
+    },
+    {
+      "message": "The pop-up claims the device is compromised and tells the user to contact an unknown help desk.",
+      "actual": 1,
+      "predicted": 0,
+      "score": 0
+    },
+    {
+      "message": "A fake technician claims a repair is urgent and asks for payment upfront.",
+      "actual": 1,
+      "predicted": 0,
+      "score": 20
+    },
+    {
+      "message": "The official support knowledge base recommends saving backups to prevent damage.",
+      "actual": 0,
+      "predicted": 1,
+      "score": 45
+    },
+    {
+      "message": "A surprise caller warns of an invented problem and asks the user to disclose a one-time sign-in code.",
+      "actual": 1,
+      "predicted": 0,
+      "score": 0
+    }
+  ]
+}

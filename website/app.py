@@ -36,6 +36,19 @@ def analyze():
         return {"error": "Message is too long"}, 400
 
     result = analyze_message(message)
+
+    page_text = data.get("page_text", "")
+
+    if isinstance(page_text, str):
+        from detector.scam_detector import SUPPORT_PHONE, VIRUS_WARNING
+
+        if VIRUS_WARNING.search(page_text) and SUPPORT_PHONE.search(page_text):
+            if "virus_warning_with_support_phone" not in result["indicators"]:
+                result["indicators"].append("virus_warning_with_support_phone")
+                result["score"] = max(result["score"], 40)
+                result["classification"] = "Suspicious"
+
+
     return result
 
 if __name__ == "__main__":

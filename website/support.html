@@ -115,6 +115,7 @@
     const warningElement = document.getElementById("warning-message");
 
     const message = warningElement.innerText.trim();
+    const pageText = document.body.innerText.trim();
 
     resultElement.innerText = "Analyzing warning...";
 
@@ -124,8 +125,11 @@
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({ message: message })
-        });
+            body: JSON.stringify({
+                message: message,
+                page_text: pageText
+             })
+         });
 
         const data = await response.json();
 
