@@ -149,7 +149,36 @@
         resultElement.innerText =
             "Analysis failed: " + error.message;
     }
-} 
+}
+
+
+let lastDemoVersion = 0;
+
+async function checkDemoUpdates() {
+    try {
+        const response = await fetch("/demo-message");
+        if (!response.ok) return;
+
+        const demo = await response.json();
+
+        if (demo.message && demo.version !== lastDemoVersion) {
+            lastDemoVersion = demo.version;
+
+            const warningElement =
+                document.getElementById("warning-message");
+
+            warningElement.innerText = demo.message;
+
+            await analyzeScam();
+        }
+    } catch (error) {
+        console.error("Demo update failed:", error);
+    }
+}
+
+// Check for a new warning every second.
+setInterval(checkDemoUpdates, 1000);
+checkDemoUpdates(); 
   </script>
 
 </body>

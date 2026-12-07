@@ -1,20 +1,26 @@
 {
   "total_samples": 60,
-  "true_positives": 18,
-  "true_negatives": 27,
-  "false_positives": 3,
-  "false_negatives": 12,
-  "accuracy": 0.75,
-  "precision": 0.8571428571428571,
-  "recall": 0.6,
-  "false_positive_rate": 0.1,
-  "f1_score": 0.7058823529411764,
+  "true_positives": 17,
+  "true_negatives": 23,
+  "false_positives": 7,
+  "false_negatives": 13,
+  "accuracy": 0.6666666666666666,
+  "precision": 0.7083333333333334,
+  "recall": 0.5666666666666667,
+  "false_positive_rate": 0.23333333333333334,
+  "f1_score": 0.6296296296296297,
   "misclassified_examples": [
     {
-      "message": "An unsolicited browser warning requests remote control before the user can continue.",
-      "actual": 1,
-      "predicted": 0,
-      "score": 30
+      "message": "Remote access for ticket 482 was approved by the service desk for your scheduled session.",
+      "actual": 0,
+      "predicted": 1,
+      "score": 25
+    },
+    {
+      "message": "The security course handout says scammers sometimes claim payment required or ask for a credit card.",
+      "actual": 0,
+      "predicted": 1,
+      "score": 25
     },
     {
       "message": "An unsolicited support message asks the user to download an assistance utility.",
@@ -29,10 +35,22 @@
       "score": 40
     },
     {
+      "message": "Remote control is disabled on loaner devices by policy.",
+      "actual": 0,
+      "predicted": 1,
+      "score": 25
+    },
+    {
       "message": "Your authorized support technician requested remote access for the screen-sharing session you scheduled.",
       "actual": 0,
       "predicted": 1,
-      "score": 50
+      "score": 35
+    },
+    {
+      "message": "Unexpected browser alert claims the computer is infected and demands immediate contact with official support.",
+      "actual": 1,
+      "predicted": 0,
+      "score": 30
     },
     {
       "message": "A bogus chat asks the user to approve a screen-sharing request to investigate a fabricated account issue.",
@@ -59,6 +77,12 @@
       "score": 0
     },
     {
+      "message": "A browser warning pretends to be from the security department and says the computer is infected.",
+      "actual": 1,
+      "predicted": 0,
+      "score": 30
+    },
+    {
       "message": "An unexpected caller claims the laptop has faults and asks the user to enable screen sharing.",
       "actual": 1,
       "predicted": 0,
@@ -69,6 +93,12 @@
       "actual": 1,
       "predicted": 0,
       "score": 0
+    },
+    {
+      "message": "The quoted repair fee is listed in your existing service ticket.",
+      "actual": 0,
+      "predicted": 1,
+      "score": 25
     },
     {
       "message": "An unfamiliar sender claims to have found malware and asks the user to hand over control of the device.",
@@ -83,16 +113,16 @@
       "score": 0
     },
     {
+      "message": "A previously registered credit card was removed from your account at your request.",
+      "actual": 0,
+      "predicted": 1,
+      "score": 25
+    },
+    {
       "message": "A fake technician claims a repair is urgent and asks for payment upfront.",
       "actual": 1,
       "predicted": 0,
       "score": 20
-    },
-    {
-      "message": "The official support knowledge base recommends saving backups to prevent damage.",
-      "actual": 0,
-      "predicted": 1,
-      "score": 45
     },
     {
       "message": "A surprise caller warns of an invented problem and asks the user to disclose a one-time sign-in code.",

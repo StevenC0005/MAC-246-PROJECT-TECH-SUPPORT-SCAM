@@ -24,7 +24,7 @@ class TestScamDetector(unittest.TestCase):
 
         result = analyze_message(message)
 
-        self.assertEqual(result["score"], 45)
+        self.assertEqual(result["score"], 40)
         self.assertEqual(
             result["classification"],
             "Suspicious"
@@ -38,7 +38,7 @@ class TestScamDetector(unittest.TestCase):
 
         result = analyze_message(message)
 
-        self.assertEqual(result["score"], 95)
+        self.assertEqual(result["score"], 75)
         self.assertIn(
             "remote_access",
             result["indicators"]
@@ -72,7 +72,7 @@ class TestScamDetector(unittest.TestCase):
             "Your computer may be experiencing a critical security problem.\n"
             "A fraudulent support service might claim immediate action is required."
         )
-        self.assertEqual(result["score"], 45)
+        self.assertEqual(result["score"], 40)
         self.assertEqual(result["classification"], "Suspicious")
         self.assertEqual(result["indicators"], ["urgency", "fear"])
 

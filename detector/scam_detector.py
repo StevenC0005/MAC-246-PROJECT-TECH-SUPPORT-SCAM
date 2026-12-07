@@ -16,7 +16,7 @@ RULES = {
         ]
     },
     "fear": {
-        "weight": 25,
+        "weight": 20,
         "patterns": [
             r"\bcomputer is infected\b",
             r"\bcritical virus\b",
@@ -25,7 +25,7 @@ RULES = {
         ]
     },
     "remote_access": {
-        "weight": 30,
+        "weight": 25,
         "patterns": [
             r"\bremote access\b",
             r"\bremote control\b",
@@ -33,7 +33,7 @@ RULES = {
         ]
     },
     "payment": {
-        "weight": 30,
+        "weight": 25,
         "patterns": [
             r"\bpayment required\b",
             r"\bcredit card\b",
@@ -41,7 +41,7 @@ RULES = {
         ]
     },
     "false_authority": {
-        "weight": 20,
+        "weight": 10,
         "patterns": [
             r"\bofficial support\b",
             r"\bsupport technician\b",
@@ -96,7 +96,11 @@ def analyze_message(message):
 
     score = min(score, 100)
 
-    if score >= 40:
+    if (
+        score >= 40
+        or "remote_access" in indicators
+        or "payment" in indicators
+    ):
         classification = "Suspicious"
     else:
         classification = "Not flagged"
