@@ -11,19 +11,21 @@ RULES = {
         "patterns": [
             r"\bimmediately\b",
             r"\bact now\b",
-            r"\burgent\b"
+            r"\burgent\b",
+            r"\bimmediate action is required\b"
         ]
     },
     "fear": {
-        "weight": 25,
+        "weight": 20,
         "patterns": [
             r"\bcomputer is infected\b",
             r"\bcritical virus\b",
-            r"\bprevent damage\b"
+            r"\bprevent damage\b",
+            r"\bcritical security problem\b"
         ]
     },
     "remote_access": {
-        "weight": 30,
+        "weight": 25,
         "patterns": [
             r"\bremote access\b",
             r"\bremote control\b",
@@ -31,7 +33,7 @@ RULES = {
         ]
     },
     "payment": {
-        "weight": 30,
+        "weight": 25,
         "patterns": [
             r"\bpayment required\b",
             r"\bcredit card\b",
@@ -39,7 +41,7 @@ RULES = {
         ]
     },
     "false_authority": {
-        "weight": 20,
+        "weight": 10,
         "patterns": [
             r"\bofficial support\b",
             r"\bsupport technician\b",
@@ -47,6 +49,14 @@ RULES = {
         ]
     }
 }
+
+
+SUPPORT_PHONE = re.compile(
+    r"\b(?:call|contact)\s+(?:technical\s+)?support\s*(?:at\s+)?[:\s]*"
+    r"(?:\+?1[ .-]?)?(?:\(\d{3}\)|\d{3})[ .-]?\d{3}[ .-]?\d{4}\b",
+    re.IGNORECASE,
+)
+VIRUS_WARNING = re.compile(r"\b(?:virus|malware|infection|infected)\b", re.IGNORECASE)
 
 
 def analyze_message(message):
@@ -64,6 +74,7 @@ def analyze_message(message):
     if not isinstance(message, str):
         raise TypeError("Message must be a string")
 
+    message = " ".join(message.split())
     score = 0
     indicators = []
 
@@ -78,9 +89,18 @@ def analyze_message(message):
             score += rule["weight"]
             indicators.append(category)
 
+    # A virus warning paired with a support callback warrants review.
+    if VIRUS_WARNING.search(message) and SUPPORT_PHONE.search(message):
+        indicators.append("virus_warning_with_support_phone")
+        score = max(score, 40)
+
     score = min(score, 100)
 
-    if score >= 40:
+    if (
+        score >= 40
+        or "remote_access" in indicators
+        or "payment" in indicators
+    ):
         classification = "Suspicious"
     else:
         classification = "Not flagged"

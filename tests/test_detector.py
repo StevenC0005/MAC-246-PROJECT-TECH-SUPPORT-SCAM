@@ -24,7 +24,7 @@ class TestScamDetector(unittest.TestCase):
 
         result = analyze_message(message)
 
-        self.assertEqual(result["score"], 45)
+        self.assertEqual(result["score"], 40)
         self.assertEqual(
             result["classification"],
             "Suspicious"
@@ -38,7 +38,7 @@ class TestScamDetector(unittest.TestCase):
 
         result = analyze_message(message)
 
-        self.assertEqual(result["score"], 95)
+        self.assertEqual(result["score"], 75)
         self.assertIn(
             "remote_access",
             result["indicators"]
@@ -66,6 +66,24 @@ class TestScamDetector(unittest.TestCase):
         )
 
         self.assertEqual(result["score"], 20)
+
+    def test_original_demo_warning(self):
+        result = analyze_message(
+            "Your computer may be experiencing a critical security problem.\n"
+            "A fraudulent support service might claim immediate action is required."
+        )
+        self.assertEqual(result["score"], 40)
+        self.assertEqual(result["classification"], "Suspicious")
+        self.assertEqual(result["indicators"], ["urgency", "fear"])
+
+    def test_warning_with_support_phone(self):
+        result = analyze_message("Virus warning. Call support at 202-555-0142.")
+        self.assertEqual(result["classification"], "Suspicious")
+        self.assertIn("virus_warning_with_support_phone", result["indicators"])
+
+    def test_support_phone_alone(self):
+        result = analyze_message("For help, call support at 202-555-0142.")
+        self.assertEqual(result["classification"], "Not flagged")
 
     def test_invalid_input(self):
         with self.assertRaises(TypeError):
